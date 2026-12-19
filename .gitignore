@@ -1,0 +1,6 @@
+sim/out/
+vivado_project/
+__pycache__/
+.Xil/
+*.jou
+*.log
