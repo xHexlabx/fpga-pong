@@ -138,9 +138,17 @@ Icarus Verilog runs the same file. `quick` (61 frames, stopping before the
 points are played) passes in about three and a half minutes; the whole test
 would take most of an hour there.
 
-The design also compiles under Verilator `-Wall` with the flags the playground
-uses, with no errors. Its 16 warnings are all in `pong.v` and `vga_timing.v`,
-which are unchanged from the board build.
+Checked live as well, on 2026-12-19, by opening the playground link above in
+headless Chrome. It fetched `info.yaml` and the five sources, built them and
+ran the game at about 43 frames a second. With Gamepad mode on, holding arrow
+up took the paddle to the top edge, arrow down took it to the bottom edge, and
+`t` put the score back to 0-0.
+
+The playground's Verilator (4.205, `-Wall`) prints six warnings, all in
+`pong.v`: four width truncations in the digit lookup, the unused `clk` input,
+and a `case` without a default. They do not stop the build, but the playground
+marks the `pong.v` tab for them. `pong.v` is the board build's file, so it is
+left as it is.
 
 ## Building for the AX7010
 
